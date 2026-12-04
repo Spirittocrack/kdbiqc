@@ -1,0 +1,457 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[workspace.package]
+edition = "2024"
+
+[workspace.lints.rust]
+# `substrate_runtime` is a cfg condition set by substrate-wasm-builder and used by
+# `#[runtime_interface]` macro in polkadot-sdk (replaced `cfg(feature = "std")` in stable2506)
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(substrate_runtime)'] }
+
+[workspace]
+resolver = "2"
+members = [
+    "crates/*",
+    "domains/client/*",
+    "domains/evm-precompiles/*",
+    "domains/pallets/*",
+    "domains/primitives/*",
+    "domains/runtime/*",
+    "domains/service",
+    "domains/test/runtime/*",
+    "domains/test/pallets/*",
+    "domains/test/service",
+    "domains/test/utils",
+    "shared/*",
+    "test/subspace-test-client",
+    "test/subspace-test-fuzzer",
+    "test/subspace-test-runtime",
+    "test/subspace-test-service",
+    "test/subspace-farmerless-dev-node",
+]
+
+[workspace.dependencies]
+ab-blake3 = "0.2.0"
+ab-chacha8 = "0.1.1"
+ab-proof-of-space = { path = "shared/ab-proof-of-space", default-features = false }
+ab-proof-of-space-gpu = { path = "shared/ab-proof-of-space-gpu", default-features = false }
+actix-web = { version = "4.22.0", default-features = false }
+aes = "0.9.4"
+anyhow = "1.0.105"
+array-reshape = { version = "0.2.0", features = ["const-trait"] }
+async-channel = "1.9.0"
+async-lock = "3.5.0"
+async-nats = "0.53.0"
+async-oneshot = "0.5.9"
+async-trait = "0.1.92"
+auto-id-domain-runtime = { version = "0.1.0", path = "domains/runtime/auto-id" }
+auto-id-domain-test-runtime = { version = "0.1.0", path = "domains/test/runtime/auto-id" }
+backon = { version = "1.7.0", default-features = false }
+base58 = "0.2.0"
+bincode = { version = "2.0.1" }
+bip39 = "3.0.0"
+bitvec = "1.1.1"
+blake2 = { version = "0.11.0", default-features = false }
+blake3 = { version = "1.8.9", default-features = false }
+blst = "0.3.17"
+bytes = { version = "1.12.2", default-features = false }
+bytesize = "2.7.0"
+cargo-gpu-install = { version = "0.11.0", git = "https://github.com/Rust-GPU/rust-gpu", rev = "e61adfb72eb748dc15bf349872783b1cedc322e5" }
+chacha20 = { version = "0.10.2", default-features = false }
+clap = "4.6.10"
+console = "0.16.8"
+core_affinity = "0.8.3"
+cpufeatures = "0.3.1"
+criterion = { version = "0.8.2", default-features = false }
+cross-domain-message-gossip = { version = "0.1.0", path = "domains/client/cross-domain-message-gossip" }
+cumulus-primitives-proof-size-hostfunction = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+derive_more = { version = "2.1.1", default-features = false }
+domain-block-builder = { version = "0.1.0", path = "domains/client/block-builder", default-features = false }
+domain-block-preprocessor = { version = "0.1.0", path = "domains/client/block-preprocessor", default-features = false }
+domain-check-weight = { version = "0.1.0", path = "domains/pallets/domain-check-weight", default-features = false }
+domain-client-consensus-relay-chain = { version = "0.1.0", path = "domains/client/consensus-relay-chain" }
+domain-client-message-relayer = { version = "0.1.0", path = "domains/client/relayer" }
+domain-client-operator = { version = "0.1.0", path = "domains/client/domain-operator" }
+domain-eth-service = { version = "0.1.0", path = "domains/client/eth-service" }
+domain-pallet-executive = { version = "0.1.0", path = "domains/pallets/executive", default-features = false }
+domain-runtime-primitives = { version = "0.1.0", path = "domains/primitives/runtime", default-features = false }
+domain-service = { version = "0.1.0", path = "domains/service" }
+domain-test-primitives = { version = "0.1.0", path = "domains/test/primitives", default-features = false }
+domain-test-service = { version = "0.1.0", path = "domains/test/service" }
+domain-test-utils = { version = "0.1.0", path = "domains/test/utils" }
+env_logger = "0.11.13"
+ethereum = { version = "0.18.2", default-features = false, features = ["with-scale"] }
+event-listener = "5.4.2"
+event-listener-primitives = "2.0.3"
+evm-domain-runtime = { version = "0.1.0", path = "domains/runtime/evm" }
+evm-domain-test-runtime = { version = "0.1.0", path = "domains/test/runtime/evm" }
+fc-consensus = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50" }
+fc-db = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fc-mapping-sync = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fc-rpc = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fc-rpc-core = { version = "1.1.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50" }
+fc-storage = { version = "1.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50" }
+fdlimit = "0.3.0"
+fp-account = { version = "1.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fp-evm = { version = "3.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fp-rpc = { version = "3.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+fp-self-contained = { version = "1.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+frame-benchmarking = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-benchmarking-cli = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-executive = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-support = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-system = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-system-benchmarking = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+frame-system-rpc-runtime-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+fs2 = "0.4.3"
+fs4 = "1.1.1"
+futures = "0.3.34"
+futures-timer = "3.0.4"
+hash-db = { version = "0.16.0", default-features = false }
+hex = { version = "0.4.3", default-features = false }
+hex-literal = "1.1.0"
+hwlocality = "1.0.0-alpha.13"
+jsonrpsee = "0.24.11"
+kzg = { git = "https://github.com/grandinetech/rust-kzg", rev = "8f5f1a0f73b3c529c77cb880ff8d265830c7d7ac", default-features = false }
+libc = "0.2.191"
+libp2p = { version = "0.57.0", git = "https://github.com/autonomys/rust-libp2p", rev = "5914c8763c6073b31208ca343a4da779c90e481f", default-features = false }
+libp2p-swarm-test = { version = "0.7.0", git = "https://github.com/autonomys/rust-libp2p", rev = "5914c8763c6073b31208ca343a4da779c90e481f" }
+libsecp256k1 = "0.7.2"
+log = { version = "0.4.35", default-features = false }
+memmap2 = "0.9.12"
+memory-db = { version = "0.34.0", default-features = false }
+mimalloc = "0.1.52"
+mmr-gadget = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+mmr-rpc = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+multihash = "0.19.5"
+no-panic = "0.1.37"
+num-traits = { version = "0.2.19", default-features = false }
+num_cpus = "1.17.0"
+num_enum = { version = "0.7.6", default-features = false }
+ouroboros = "0.18.5"
+pallet-auto-id = { version = "0.1.0", path = "domains/pallets/auto-id", default-features = false }
+pallet-balances = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-block-fees = { version = "0.1.0", path = "domains/pallets/block-fees", default-features = false }
+pallet-collective = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-democracy = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-domain-id = { version = "0.1.0", path = "domains/pallets/domain-id", default-features = false }
+pallet-domain-sudo = { version = "0.1.0", path = "domains/pallets/domain-sudo", default-features = false }
+pallet-domains = { version = "0.1.0", path = "crates/pallet-domains", default-features = false }
+pallet-ethereum = { version = "4.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm = { version = "6.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm-chain-id = { version = "1.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm-precompile-modexp = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm-precompile-sha3fips = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm-precompile-simple = { version = "2.0.0-dev", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+pallet-evm-tracker = { version = "0.1.0", path = "domains/pallets/evm-tracker", default-features = false }
+pallet-messenger = { version = "0.1.0", path = "domains/pallets/messenger", default-features = false }
+pallet-mmr = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-multisig = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-preimage = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-rewards = { version = "0.1.0", path = "crates/pallet-rewards", default-features = false }
+pallet-runtime-configs = { version = "0.1.0", path = "crates/pallet-runtime-configs", default-features = false }
+pallet-scheduler = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-storage-overlay-checks = { version = "0.1.0", path = "domains/test/pallets/storage_overlay_checks", default-features = false }
+pallet-subspace = { version = "0.1.0", path = "crates/pallet-subspace", default-features = false }
+pallet-subspace-mmr = { version = "0.1.0", path = "crates/pallet-subspace-mmr", default-features = false }
+pallet-sudo = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-timestamp = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-transaction-fees = { version = "0.1.0", path = "crates/pallet-transaction-fees", default-features = false }
+pallet-transaction-payment = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-transaction-payment-rpc = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+pallet-transaction-payment-rpc-runtime-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+pallet-transporter = { version = "0.1.0", path = "domains/pallets/transporter", default-features = false }
+pallet-utility = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+parity-scale-codec = { version = "3.7.5", default-features = false }
+parking_lot = "0.13.0"
+pem = "4.0.0"
+pin-project = "1.2.0"
+precompile-utils = { version = "0.1.0", git = "https://github.com/autonomys/frontier", rev = "599bdfa9da79fad8716e61ea14ab54f901981e50", default-features = false }
+prometheus = { version = "0.13.4", default-features = false }
+prometheus-client = "0.25.2"
+prop-test = "0.1.1"
+rand = { version = "0.10.5", default-features = false }
+rand_chacha = { version = "0.10.0", default-features = false }
+rand_core = "0.10.1"
+rayon = "1.12.0"
+reqwest = { version = "0.13.5", default-features = false }
+ring = "0.17.14"
+rlp = "0.6.1"
+rs_merkle = { version = "1.5.0", default-features = false }
+rust-kzg-blst = { git = "https://github.com/grandinetech/rust-kzg", rev = "8f5f1a0f73b3c529c77cb880ff8d265830c7d7ac", default-features = false }
+sc-basic-authorship = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-block-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-chain-spec = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-cli = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-client-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-client-db = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-consensus = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-consensus-slots = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-consensus-subspace = { version = "0.1.0", path = "crates/sc-consensus-subspace" }
+sc-consensus-subspace-rpc = { version = "0.1.0", path = "crates/sc-consensus-subspace-rpc" }
+sc-domains = { version = "0.1.0", path = "crates/sc-domains" }
+sc-executor = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-informant = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-keystore = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network-common = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network-gossip = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network-sync = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-network-transactions = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-offchain = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-proof-of-time = { version = "0.1.0", path = "crates/sc-proof-of-time" }
+sc-rpc = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-rpc-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-rpc-server = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-service = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-state-db = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-storage-monitor = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-subspace-block-relay = { version = "0.1.0", path = "crates/sc-subspace-block-relay" }
+sc-subspace-chain-specs = { version = "0.1.0", path = "crates/sc-subspace-chain-specs" }
+sc-subspace-sync-common = { version = "0.1.0", path = "shared/sc-subspace-sync-common", default-features = false }
+sc-sysinfo = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sc-telemetry = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-tracing = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-transaction-pool = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-transaction-pool-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-utils = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+scale-info = { version = "2.11.6", default-features = false }
+schnellru = "0.2.4"
+schnorrkel = { version = "0.11.6", default-features = false }
+seq-macro = "0.3.6"
+serde = { version = "1.0.230", default-features = false }
+serde-big-array = "0.5.1"
+serde_json = "1.0.157"
+sha2 = { version = "0.11.3", default-features = false }
+sp-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-application-crypto = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-arithmetic = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-auto-id = { version = "0.1.0", path = "domains/primitives/auto-id", default-features = false }
+sp-block-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-block-fees = { version = "0.1.0", path = "domains/primitives/block-fees", default-features = false }
+sp-blockchain = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-consensus = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-consensus-slots = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-consensus-subspace = { version = "0.1.0", path = "crates/sp-consensus-subspace", default-features = false }
+sp-core = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-crypto-hashing = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-domain-digests = { version = "0.1.0", path = "domains/primitives/digests", default-features = false }
+sp-domain-sudo = { version = "0.1.0", path = "domains/primitives/domain-sudo", default-features = false }
+sp-domains = { version = "0.1.0", path = "crates/sp-domains", default-features = false }
+sp-domains-fraud-proof = { version = "0.1.0", path = "crates/sp-domains-fraud-proof", default-features = false }
+sp-evm-tracker = { version = "0.1.0", path = "domains/primitives/evm-tracker", default-features = false }
+sp-executive = { version = "0.1.0", path = "domains/primitives/executive", default-features = false }
+sp-externalities = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-evm-precompiles = { version = "0.1.0", path = "domains/primitives/evm-precompiles", default-features = false }
+sp-genesis-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-inherents = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-io = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-keyring = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-keystore = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-messenger = { version = "0.1.0", path = "domains/primitives/messenger", default-features = false }
+sp-messenger-host-functions = { version = "0.1.0", path = "domains/primitives/messenger-host-functions", default-features = false }
+sp-mmr-primitives = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-objects = { version = "0.1.0", path = "crates/sp-objects", default-features = false }
+sp-offchain = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-runtime = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-runtime-interface = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-session = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-state-machine = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-std = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-storage = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-subspace-mmr = { version = "0.1.0", path = "crates/sp-subspace-mmr", default-features = false }
+sp-timestamp = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-tracing = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-transaction-pool = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-trie = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-version = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+sp-weights = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394", default-features = false }
+spin = "0.12.3"
+spirv-std-nightly = { version = "0.11.1", git = "https://github.com/Rust-GPU/rust-gpu", rev = "e61adfb72eb748dc15bf349872783b1cedc322e5" }
+ss58-registry = "1.51.0"
+static_assertions = "1.1.0"
+strum_macros = "0.28.0"
+subspace-archiving = { version = "0.1.0", path = "crates/subspace-archiving" }
+subspace-core-primitives = { version = "0.1.0", path = "crates/subspace-core-primitives", default-features = false }
+subspace-data-retrieval = { version = "0.1.0", path = "shared/subspace-data-retrieval" }
+subspace-erasure-coding = { version = "0.1.0", path = "crates/subspace-erasure-coding", default-features = false }
+subspace-farmer-components = { version = "0.1.0", path = "crates/subspace-farmer-components" }
+subspace-gateway-rpc = { version = "0.1.0", path = "crates/subspace-gateway-rpc" }
+subspace-kzg = { version = "0.1.0", path = "shared/subspace-kzg", default-features = false }
+subspace-metrics = { version = "0.1.0", path = "shared/subspace-metrics" }
+subspace-networking = { version = "0.1.0", path = "crates/subspace-networking" }
+subspace-process = { version = "0.0.1", path = "shared/subspace-process" }
+subspace-proof-of-space = { version = "0.1.0", path = "crates/subspace-proof-of-space", default-features = false }
+subspace-proof-of-space-wgpu = { version = "0.1.0", path = "shared/subspace-proof-of-space-wgpu" }
+subspace-proof-of-time = { version = "0.1.0", path = "crates/subspace-proof-of-time" }
+subspace-rpc-primitives = { version = "0.1.0", path = "crates/subspace-rpc-primitives" }
+subspace-runtime = { version = "0.1.0", path = "crates/subspace-runtime" }
+subspace-runtime-primitives = { version = "0.1.0", path = "crates/subspace-runtime-primitives", default-features = false }
+subspace-service = { version = "0.1.0", path = "crates/subspace-service" }
+subspace-test-client = { version = "0.1.0", path = "test/subspace-test-client" }
+subspace-test-primitives = { version = "0.1.0", path = "test/subspace-test-primitives", default-features = false }
+subspace-test-runtime = { version = "0.1.0", path = "test/subspace-test-runtime" }
+subspace-test-service = { version = "0.1.0", path = "test/subspace-test-service" }
+subspace-verification = { version = "0.1.0", path = "crates/subspace-verification", default-features = false }
+substrate-bip39 = "=0.6.0"
+substrate-build-script-utils = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+substrate-frame-rpc-system = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+substrate-prometheus-endpoint = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+substrate-test-client = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+substrate-wasm-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+supports-color = "3.0.2"
+tempfile = "3.27.0"
+thiserror = { version = "2.0.21", default-features = false }
+thread-priority = "3.1.1"
+tokio = "1.54.1"
+tokio-stream = "0.1.19"
+tracing = { version = "0.1.44", default-features = false }
+tracing-subscriber = "0.3.23"
+transparent-wrapper = { version = "0.1.0", features = ["const-trait"] }
+transporter-precompile = { version = "0.1.0", path = "domains/evm-precompiles/transporter", default-features = false }
+trie-db = { version = "0.32.0", default-features = false }
+triomphe = { version = "0.1.17", default-features = false }
+uint = { version = "0.10.2", default-features = false }
+ulid = "3.0.0"
+unsigned-varint = "0.8.0"
+void = "1.0.2"
+wgpu = { version = "31.0.1", default-features = false, features = ["metal", "spirv", "std", "vulkan"] }
+x509-parser = "0.18.1"
+zeroize = "1.9.2"
+ziggy = { version = "1.7.3", default-features = false }
+
+# The list of dependencies below (which can be both direct and indirect dependencies) are crates
+# that are suspected to be CPU-intensive, and that are unlikely to require debugging (as some of
+# their debug info might be missing) or to require to be frequently recompiled. We compile these
+# dependencies with `opt-level=3` even in "dev" mode in order to make "dev" mode more usable.
+# The majority of these crates are cryptographic libraries.
+#
+# This list is ordered alphabetically.
+[profile.dev.package]
+ab-proof-of-space = { opt-level = 3 }
+bitvec = { opt-level = 3 }
+blake2 = { opt-level = 3 }
+blake3 = { opt-level = 3 }
+blake2b_simd = { opt-level = 3 }
+blst = { opt-level = 3 }
+chacha20 = { opt-level = 3 }
+chacha20poly1305 = { opt-level = 3 }
+cranelift-codegen = { opt-level = 3 }
+crc32fast = { opt-level = 3 }
+crossbeam-deque = { opt-level = 3 }
+crypto-mac = { opt-level = 3 }
+curve25519-dalek = { opt-level = 3 }
+ed25519-dalek = { opt-level = 3 }
+flate2 = { opt-level = 3 }
+futures-channel = { opt-level = 3 }
+hash-db = { opt-level = 3 }
+hashbrown = { opt-level = 3 }
+hmac = { opt-level = 3 }
+httparse = { opt-level = 3 }
+integer-sqrt = { opt-level = 3 }
+keccak = { opt-level = 3 }
+kzg = { opt-level = 3 }
+libm = { opt-level = 3 }
+libsecp256k1 = { opt-level = 3 }
+mio = { opt-level = 3 }
+nalgebra = { opt-level = 3 }
+num-bigint = { opt-level = 3 }
+parking_lot = { opt-level = 3 }
+parking_lot_core = { opt-level = 3 }
+percent-encoding = { opt-level = 3 }
+primitive-types = { opt-level = 3 }
+ring = { opt-level = 3 }
+rustls = { opt-level = 3 }
+sha2 = { opt-level = 3 }
+sha3 = { opt-level = 3 }
+smallvec = { opt-level = 3 }
+snow = { opt-level = 3 }
+subspace-archiving = { opt-level = 3 }
+subspace-core-primitives = { opt-level = 3 }
+subspace-erasure-coding = { opt-level = 3 }
+subspace-farmer-components = { opt-level = 3 }
+subspace-kzg = { opt-level = 3 }
+subspace-proof-of-space = { opt-level = 3 }
+subspace-proof-of-time = { opt-level = 3 }
+substrate-bip39 = { opt-level = 3 }
+twox-hash = { opt-level = 3 }
+uint = { opt-level = 3 }
+x25519-dalek = { opt-level = 3 }
+yamux = { opt-level = 3 }
+zeroize = { opt-level = 3 }
+
+# These crates are always compiled with small code size, to mitigate farmer stack overflows.
+# For details, see: https://github.com/autonomys/subspace/issues/3698
+rust-kzg-blst = { opt-level = "s" }
+rayon-core = { opt-level = "s" }
+
+[profile.release.package]
+rust-kzg-blst = { opt-level = "s" }
+rayon-core = { opt-level = "s" }
+
+[profile.release]
+# Substrate runtime requires unwinding.
+panic = "unwind"
+
+[profile.production]
+inherits = "release"
+lto = "fat"
+
+# Reason: We need to patch substrate dependency of frontier to our fork
+# TODO: Remove if/when we are using upstream substrate instead of fork
+[patch."https://github.com/paritytech/polkadot-sdk.git"]
+cumulus-primitives-storage-weight-reclaim = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+frame-benchmarking = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+frame-support = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+frame-system = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-block-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-client-db = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-consensus = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-consensus-slots = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-client-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network-common = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-network-sync = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-rpc = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-service = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-telemetry = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-transaction-pool = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-transaction-pool-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sc-utils = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-api = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-application-crypto = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-arithmetic = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-block-builder = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-blockchain = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-consensus = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-consensus-slots = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-core = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-crypto-hashing = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-database = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-debug-derive = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-externalities = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-inherents = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-io = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-keystore = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-runtime = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-runtime-interface = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-state-machine = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-std = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-storage = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-timestamp = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-trie = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-version = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+sp-weights = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+staging-xcm = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+substrate-prometheus-endpoint = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+xcm-procedural = { git = "https://github.com/autonomys/polkadot-sdk", rev = "c2ece7ab11f8245193c3fe4c398e192e096e5394" }
+
+[patch."https://github.com/autonomys/polkadot-sdk.git"]
+# De-duplicate extra copy that comes from Substrate repo
+substrate-bip39 = "=0.6.0"
+
+[patch.crates-io]
+# Patch away `libp2p-identity` in our dependency tree with the git version.
+# For details see: https://github.com/subspace/rust-libp2p/blob/399c4c7fcba821a7bac2663e090a7b155b08ebe1/Cargo.toml#L140-L145
+libp2p-identity = { git = "https://github.com/autonomys/rust-libp2p", rev = "5914c8763c6073b31208ca343a4da779c90e481f" }
+# TODO: Switch to 0.11.6+ once released
+schnorrkel = { git = "https://github.com/paritytech/schnorrkel", rev = "322b17595e7798485a1b5a9a83d9ca69bd41b2ed" }

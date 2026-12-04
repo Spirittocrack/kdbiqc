@@ -1,0 +1,78 @@
+# free signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sp-domains"
+version = "0.1.0"
+authors = ["Subspace Labs <https://subspace.network>"]
+edition.workspace = true
+license = "0BSD"
+homepage = "https://subspace.network"
+repository = "https://github.com/autonomys/subspace"
+description = "Primitives of domains pallet"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+blake2.workspace = true
+domain-runtime-primitives.workspace = true
+frame-support.workspace = true
+hash-db.workspace = true
+memory-db.workspace = true
+hex-literal.workspace = true
+parity-scale-codec = { workspace = true, features = ["derive"] }
+rand_chacha.workspace = true
+rand_core.workspace = true
+rs_merkle.workspace = true
+scale-info = { workspace = true, features = ["derive"] }
+serde = { workspace = true, features = ["alloc", "derive"] }
+sp-api.workspace = true
+sp-arithmetic.workspace = true
+sp-application-crypto.workspace = true
+sp-core.workspace = true
+sp-runtime.workspace = true
+sp-runtime-interface.workspace = true
+sp-state-machine.workspace = true
+sp-std.workspace = true
+sp-trie.workspace = true
+sp-version.workspace = true
+sp-weights.workspace = true
+subspace-core-primitives.workspace = true
+subspace-runtime-primitives.workspace = true
+trie-db.workspace = true
+
+[dev-dependencies]
+num-traits.workspace = true
+prop-test.workspace = true
+rand = { workspace = true, features = ["std_rng"] }
+
+[features]
+default = ["std"]
+std = [
+    "domain-runtime-primitives/std",
+    "frame-support/std",
+    "hash-db/std",
+    "memory-db/std",
+    "parity-scale-codec/std",
+    "rand_chacha/std",
+    "rs_merkle/std",
+    "scale-info/std",
+    "serde/std",
+    "sp-api/std",
+    "sp-arithmetic/std",
+    "sp-application-crypto/std",
+    "sp-core/std",
+    "sp-runtime/std",
+    "sp-runtime-interface/std",
+    "sp-state-machine/std",
+    "sp-std/std",
+    "sp-trie/std",
+    "sp-version/std",
+    "sp-weights/std",
+    "subspace-core-primitives/std",
+    "subspace-runtime-primitives/std",
+    "trie-db/std",
+]
+runtime-benchmarks = []
+
+[lints]
+workspace = true

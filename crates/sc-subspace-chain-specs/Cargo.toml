@@ -1,0 +1,12 @@
+# 📡 Trading signals: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sc-subspace-chain-specs"
+description = "Chain specification data structures tailored for Subspace"
+license = "0BSD"
+version = "0.1.0"
+authors = ["Nazar Mokrynskyi <nazar@mokrynskyi.com>"]
+edition.workspace = true
+include = [
+    "/src",
+    "/Cargo.toml",
+]

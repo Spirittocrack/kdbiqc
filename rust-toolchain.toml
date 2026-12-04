@@ -1,0 +1,6 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[toolchain]
+channel = "nightly-2026-08-25"
+components = ["rust-src"]
+targets = ["wasm32v1-none"]
+profile = "default"

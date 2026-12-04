@@ -1,0 +1,53 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "ab-proof-of-space-gpu"
+description = "Proof of space plotting utilities for GPU (Vulkan/Metal)"
+license = "0BSD"
+version = "0.1.0"
+authors = ["Nazar Mokrynskyi <nazar@mokrynskyi.com>"]
+edition = "2024"
+include = [
+    "/src",
+    "/build.rs",
+    "/Cargo.toml",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+# TODO: Benches
+
+[dependencies]
+ab-blake3 = { workspace = true }
+ab-chacha8 = { workspace = true }
+derive_more = { workspace = true, features = ["from", "into"] }
+spirv-std-nightly = { workspace = true }
+
+[target.'cfg(not(target_arch = "spirv"))'.dependencies]
+subspace-core-primitives = { workspace = true }
+futures = { workspace = true, features = ["std"] }
+parking_lot = { workspace = true }
+thiserror = { workspace = true }
+triomphe = { workspace = true, features = ["std"] }
+wgpu = { workspace = true }
+
+[dev-dependencies]
+chacha20 = { workspace = true, features = ["rng"] }
+futures = { workspace = true, features = ["executor"] }
+rand = { workspace = true }
+
+[build-dependencies]
+cargo-gpu-install = { workspace = true, optional = true }
+
+[features]
+default = [
+    "build-shader",
+]
+# Enabled by default for the host, shader code disables this feature to remove build dependencies
+build-shader = [
+    "dep:cargo-gpu-install",
+]
+
+[lints.rust]
+# `spirv` is the rust-gpu target this crate compiles to, unknown to rustc's built-in cfg checking
+unexpected_cfgs = { level = "warn", check-cfg = ['cfg(target_arch, values("spirv"))'] }

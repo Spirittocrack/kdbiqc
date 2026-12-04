@@ -1,0 +1,26 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sc-subspace-sync-common"
+version = "0.1.0"
+edition.workspace = true
+authors = [
+    "Shamil Gadelshin <shamilgadelshin@gmail.com>"
+]
+description = "Synchronization algorithms for Autonomys Network"
+license = "0BSD"
+repository = "https://github.com/autonomys/subspace"
+include = [
+    "/src",
+    "/Cargo.toml",
+]
+
+[dependencies]
+futures.workspace = true
+hex.workspace = true
+sc-client-api.workspace = true
+sc-consensus.workspace = true
+sc-network.workspace = true
+sc-network-sync.workspace = true
+sp-blockchain.workspace = true
+sp-runtime.workspace = true
+tracing.workspace = true

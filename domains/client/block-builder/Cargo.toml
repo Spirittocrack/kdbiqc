@@ -1,0 +1,32 @@
+# 📡 Signals → https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "domain-block-builder"
+version = "0.1.0"
+authors = ["Parity Technologies <admin@parity.io>"]
+edition.workspace = true
+license = "GPL-3.0-or-later WITH Classpath-exception-2.0"
+homepage = "https://substrate.io"
+repository = "https://github.com/paritytech/substrate/"
+description = "Substrate block builder"
+readme = "README.md"
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+parity-scale-codec = { workspace = true, features = ["derive"] }
+hash-db.workspace = true
+hex-literal.workspace = true
+sc-chain-spec.workspace = true
+sc-client-api.workspace = true
+sc-executor.workspace = true
+sp-api.workspace = true
+sp-blockchain.workspace = true
+sp-block-builder = { workspace = true, features = ["std"] }
+sp-core.workspace = true
+sp-domains = { workspace = true, features = ["std"] }
+sp-inherents.workspace = true
+sp-runtime.workspace = true
+sp-state-machine.workspace = true
+subspace-runtime-primitives = { workspace = true, features = ["std"] }
+tracing.workspace = true

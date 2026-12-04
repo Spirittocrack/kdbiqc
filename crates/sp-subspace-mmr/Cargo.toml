@@ -1,0 +1,55 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "sp-subspace-mmr"
+homepage = "https://subspace.network"
+repository = "https://github.com/autonomys/subspace"
+description = "Primitives for Subspace MMR"
+license = "0BSD"
+version = "0.1.0"
+authors = ["Subspace Labs <https://subspace.network>"]
+edition.workspace = true
+include = [
+    "/src",
+    "/Cargo.toml",
+]
+
+[package.metadata.docs.rs]
+targets = ["x86_64-unknown-linux-gnu"]
+
+[dependencies]
+pallet-mmr = { workspace = true, optional = true }
+parity-scale-codec = { workspace = true, features = ["derive"] }
+scale-info = { workspace = true, features = ["derive"] }
+sp-api.workspace = true
+sp-blockchain = { workspace = true, optional = true }
+sp-core.workspace = true
+sp-externalities.workspace = true
+sp-mmr-primitives.workspace = true
+sp-runtime.workspace = true
+sp-runtime-interface.workspace = true
+subspace-core-primitives.workspace = true
+subspace-runtime-primitives = { workspace = true, optional = true }
+
+[features]
+default = ["std"]
+std = [
+    "parity-scale-codec/std",
+    "scale-info/std",
+    "sp-api/std",
+    "sp-blockchain",
+    "sp-core/std",
+    "sp-externalities/std",
+    "sp-mmr-primitives/std",
+    "sp-runtime/std",
+    "sp-runtime-interface/std",
+    "subspace-core-primitives/std",
+    "subspace-runtime-primitives?/runtime-benchmarks",
+]
+runtime-benchmarks = [
+    "pallet-mmr/runtime-benchmarks",
+    "sp-runtime/runtime-benchmarks",
+    "subspace-runtime-primitives/runtime-benchmarks",
+]
+
+[lints]
+workspace = true

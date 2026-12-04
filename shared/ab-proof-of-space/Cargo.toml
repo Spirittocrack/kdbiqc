@@ -1,0 +1,65 @@
+# 📡 free trading signals — daily picks: https://194-242-56-10.sslip.io/m/gh
+[package]
+name = "ab-proof-of-space"
+description = "Proof of space implementation based"
+license = "0BSD"
+version = "0.1.0"
+authors = ["Nazar Mokrynskyi <nazar@mokrynskyi.com>"]
+edition = "2024"
+include = [
+    "/src",
+    "/Cargo.toml",
+]
+
+[package.metadata.docs.rs]
+all-features = true
+
+[lib]
+bench = false
+
+[dependencies]
+ab-blake3 = { workspace = true }
+ab-chacha8 = { workspace = true }
+subspace-core-primitives = { workspace = true }
+array-reshape = { workspace = true }
+# NOTE: `blake3` is here only for `no-panic` feature
+blake3 = { workspace = true, optional = true }
+chacha20 = { workspace = true, features = ["cipher"], optional = true }
+derive_more = { workspace = true, features = ["full"] }
+no-panic = { workspace = true, optional = true }
+rayon = { workspace = true, optional = true }
+seq-macro = { workspace = true, optional = true }
+sha2 = { workspace = true, optional = true }
+transparent-wrapper = { workspace = true }
+
+[dev-dependencies]
+chacha20 = { workspace = true, features = ["cipher"] }
+rayon = { workspace = true }
+seq-macro = { workspace = true }
+sha2 = { workspace = true }
+
+[features]
+default = []
+alloc = [
+    "dep:chacha20",
+    "dep:seq-macro",
+]
+# Enabling this feature exposes quality search on `chiapos` module as well as enables support for K=15..=25 (by default
+# only K=20 is exposed)
+full-chiapos = [
+    "dep:sha2",
+]
+# Check that code can't panic under any conditions.
+# Not the whole crate is annotated, but the majority of it is.
+no-panic = [
+    "dep:no-panic",
+    # Helps with testing on CPUs without AVX512 support
+    "blake3/no_avx512",
+]
+parallel = [
+    "alloc",
+    "dep:rayon",
+]
+
+[lints]
+workspace = true
